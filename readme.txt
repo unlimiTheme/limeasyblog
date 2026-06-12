@@ -1,6 +1,6 @@
 === LimeasyBlog ===
 Contributors: unlimiTheme
-Tags: custom-logo, custom-menu, featured-images, right-sidebar, blog, translation ready, accessibility ready, theme options, sticky post
+Tags: custom-logo, custom-menu, featured-images, right-sidebar, blog, translation ready, theme options, sticky post
 Tested up to: 6.0.2
 Stable tag: trunk
 Requires PHP: 5.6.0
@@ -65,3 +65,6 @@ Screenshot resources:
 
 = 1.0.5 - November 07 2022 =
 * Option to select the number of footer columns
+
+= 1.0.6 - June 12 2026 =
+* Removed accessibility ready tag
