@@ -87,3 +87,6 @@ Screenshot resources:
 
 = 1.0.12 - May 01 2023 =
 * Show arrow for items that have children in the menu
+
+= 1.0.13 - June 12 2026 =
+* Removed accessibility ready tag
