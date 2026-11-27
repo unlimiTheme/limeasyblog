@@ -105,8 +105,8 @@ class LimeasyblogBlog
      */
     public function registerWidgets()
     {
-        $sidebars_left = get_theme_mod( 'limeasyblog_blog_sidebars_no_left', '0' );
-        $sidebars_right = get_theme_mod( 'limeasyblog_blog_sidebars_no_right', '0' );
+        $sidebars_left = (int) get_theme_mod( 'limeasyblog_blog_sidebars_no_left', '0' );
+        $sidebars_right = (int) get_theme_mod( 'limeasyblog_blog_sidebars_no_right', '0' );
 
         // left sidebar
         if ( $sidebars_left > 0 ) {
@@ -284,7 +284,7 @@ class LimeasyblogBlog
             }
 
             ?>
-            <div id="blog-igh6nk4fw2s<?php echo $column ?>" class="blog-section col-sm-12 col-md-<?php echo $width ?> blog-widget ">
+            <div id="blog-igh6nk4fw2s-default" class="blog-section col-sm-12 col-md-<?php echo $width ?> blog-widget ">
                 <div class="col-sm-12 section-element-inside ">
                     <aside id="secondary" class="widget-area">
                         <?php dynamic_sidebar( 'sidebar-1' ); ?>

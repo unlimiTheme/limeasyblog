@@ -112,8 +112,8 @@ class LimeasyblogSingle
      */
     public function registerWidgets()
     {
-        $sidebars_left = get_theme_mod( 'limeasyblog_single_sidebars_no_left', '0' );
-        $sidebars_right = get_theme_mod( 'limeasyblog_single_sidebars_no_right', '0' );
+        $sidebars_left = (int) get_theme_mod( 'limeasyblog_single_sidebars_no_left', '0' );
+        $sidebars_right = (int) get_theme_mod( 'limeasyblog_single_sidebars_no_right', '0' );
 
         // left sidebar
         if ( $sidebars_left > 0 ) {
