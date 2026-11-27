@@ -347,8 +347,15 @@ class LimeasyblogBlog
 
         $sidebars = $sidebars_left + $sidebars_right;
 
-        $left = $sidebars > 3 ? 1 : 2;
-        $right = $sidebars > 3 ? 1 : 2;
+        $column = $sidebars > 3 ? 1 : $this->getSidebarWidth();
+
+        // keep at least half of the row for the content
+        while ( $column > 2 && 12 - ( $sidebars * $column ) < 6 ) {
+            $column--;
+        }
+
+        $left = $column;
+        $right = $column;
         $content = 12 - ($sidebars_left * $left) - ($sidebars_right * $right);
 
         $result = [
@@ -383,6 +390,25 @@ class LimeasyblogBlog
         $sidebars = $sidebars == 'default' ? 1 : $sidebars; 
 
         return $sidebars;
+    }
+
+    /**
+     * Get sidebar width in grid columns
+     *
+     * 20% => col-md-2, 30% => col-md-3, 40% => col-md-4
+     */
+    public function getSidebarWidth()
+    {
+        $width = (string) get_theme_mod( 'limeasyblog_blog_sidebar_width', '20' );
+
+        switch ( $width ) {
+            case '40':
+                return 4;
+            case '30':
+                return 3;
+            default:
+                return 2;
+        }
     }
 
     /**
@@ -456,6 +482,32 @@ class LimeasyblogBlog
                     0 => 'None',
                     1 => 1,
                     2 => 2,
+                ),
+            )
+        );
+
+        // blog sidebar width
+        $wp_customize->add_setting(
+            'limeasyblog_blog_sidebar_width',
+            array(
+                'capability' => 'edit_theme_options',
+                'sanitize_callback' => 'limeasyblog_sanitize_select',
+                'default' => '20',
+            )
+        );
+
+        // blog sidebar width control
+        $wp_customize->add_control(
+            'limeasyblog_blog_sidebar_width',
+            array(
+                'type' => 'select',
+                'section' => 'limeasyblog_blog_setings_section',
+                'label' => __( 'Sidebar width', 'limeasyblog' ),
+                'description' => __( 'Select the sidebar width', 'limeasyblog' ),
+                'choices' => array(
+                    '20' => '20%',
+                    '30' => '30%',
+                    '40' => '40%',
                 ),
             )
         );
