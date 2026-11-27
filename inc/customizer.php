@@ -60,6 +60,7 @@ function limeasyblog_customize_register( $wp_customize ) {
 			'choices' => array(
 				'grand-retro' => 'Grand Retro',
 				'blu-retro' => 'BluRetro',
+				'editorial' => 'Editorial',
 			),
 		)
 	);
