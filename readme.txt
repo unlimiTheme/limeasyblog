@@ -1,7 +1,7 @@
 === LimeasyBlog ===
 Contributors: unlimiTheme
-Tags: custom-logo, custom-menu, featured-images, right-sidebar, blog, translation-ready, accessibility-ready, theme-options, sticky-post, footer-widgets
-Tested up to: 6.0.2
+Tags: custom-logo, custom-menu, featured-images, right-sidebar, blog, translation ready, theme options, sticky post
+Tested up to: 7.1.5
 Stable tag: trunk
 Requires PHP: 5.6.0
 License: GPLv2 or later
@@ -90,3 +90,6 @@ Screenshot resources:
 
 = 1.0.13 - June 12 2026 =
 * Removed accessibility ready tag
+
+= 1.1.0 - December 02 2026 =
+* Added sidebar width option to blog settings

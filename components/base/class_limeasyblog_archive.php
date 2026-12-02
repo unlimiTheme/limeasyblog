@@ -114,8 +114,8 @@ class LimeasyblogArchive
      */
     public function registerWidgets()
     {
-        $sidebars_left = get_theme_mod( 'limeasyblog_archive_sidebars_no_left', '0' );
-        $sidebars_right = get_theme_mod( 'limeasyblog_archive_sidebars_no_right', '0' );
+        $sidebars_left = (int) get_theme_mod( 'limeasyblog_archive_sidebars_no_left', '0' );
+        $sidebars_right = (int) get_theme_mod( 'limeasyblog_archive_sidebars_no_right', '0' );
 
         // left sidebar
         if ( $sidebars_left > 0 ) {
@@ -350,8 +350,15 @@ class LimeasyblogArchive
 
         $sidebars = $sidebars_left + $sidebars_right;
 
-        $left = $sidebars > 3 ? 1 : 2;
-        $right = $sidebars > 3 ? 1 : 2;
+        $column = $sidebars > 3 ? 1 : $this->blog->getSidebarWidth();
+
+        // keep at least half of the row for the content
+        while ( $column > 2 && 12 - ( $sidebars * $column ) < 6 ) {
+            $column--;
+        }
+
+        $left = $column;
+        $right = $column;
         $content = 12 - ($sidebars_left * $left) - ($sidebars_right * $right); 
 
         $this->width = [
