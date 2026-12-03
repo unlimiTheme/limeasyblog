@@ -9,7 +9,7 @@
 
 if ( ! defined( 'LIMEASYBLOG_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( 'LIMEASYBLOG_VERSION', '1.0.4' );
+	define( 'LIMEASYBLOG_VERSION', '1.0.12' );
 }
 
 if ( ! defined( 'LIMEASYBLOG_DEFAULT_THEME_STYLE' ) ) {
@@ -22,7 +22,7 @@ if ( ! defined( 'LIMEASYBLOG_DEFAULT_FOOTER_COLUMNS' ) ) {
 	define( 'LIMEASYBLOG_DEFAULT_FOOTER_COLUMNS', '4' );
 }
 
-if ( ! defined( 'limeasyblog_TEMPLATE_DIRECTORY_URI' ) ) {
+if ( ! defined( 'LIMEASYBLOG_TEMPLATE_DIRECTORY_URI' ) ) {
 	define( 'LIMEASYBLOG_TEMPLATE_DIRECTORY_URI', is_child_theme() ? get_theme_file_path() : get_template_directory_uri() );
 }
 

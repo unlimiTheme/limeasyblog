@@ -1,7 +1,7 @@
 === LimeasyBlog ===
 Contributors: unlimiTheme
 Tags: custom-logo, custom-menu, featured-images, right-sidebar, blog, translation ready, theme options, sticky post
-Tested up to: 6.0.2
+Tested up to: 7.1.5
 Stable tag: trunk
 Requires PHP: 5.6.0
 License: GPLv2 or later
@@ -63,8 +63,33 @@ Screenshot resources:
 = 1.0.4 - November 01 2022 =
 * Added a new theme design
 
-= 1.0.5 - November 07 2022 =
+= 1.0.5 - November 08 2022 =
 * Option to select the number of footer columns
 
-= 1.0.6 - June 12 2026 =
+= 1.0.6 - November 09 2022 =
+* Small fixes
+
+= 1.0.7 - November 25 2022 =
+* Added dynamic sidebars for archive, index and search page
+* Small style improvements for Grand retro Theme design
+
+= 1.0.8 - November 25 2022 =
+* Small fixes
+
+= 1.0.9 - November 29 2022 =
+* Added dynamic sidebars for page and single post
+
+= 1.0.10 - January 06 2023 =
+* Custom posts navigation
+
+= 1.0.11 - January 06 2023 =
+* Added option to display author box on the post page
+
+= 1.0.12 - May 01 2023 =
+* Show arrow for items that have children in the menu
+
+= 1.0.13 - June 12 2026 =
 * Removed accessibility ready tag
+
+= 1.1.0 - December 02 2026 =
+* Added sidebar width option to blog settings
