@@ -93,3 +93,6 @@ Screenshot resources:
 
 = 1.1.0 - December 02 2026 =
 * Added sidebar width option to blog settings
+
+= 1.1.1 - December 07 2026 =
+* Added editorial theme design
