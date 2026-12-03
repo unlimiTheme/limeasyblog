@@ -56,6 +56,9 @@ if ( ! function_exists( 'limeasyblog_get_body_style_class' ) ) :
 			case 'blu-retro':
 				$class = '_ulmt__dos-theme';
 			break;
+			case 'editorial':
+				$class = '_ulmt__editorial';
+			break;
 			default:
 				$class = $design;
 		}

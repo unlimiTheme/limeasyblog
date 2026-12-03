@@ -1292,3 +1292,25 @@ body._ulmt__dos-theme.page .entry-footer {
   margin-bottom: 40px;
 }
 /*# sourceMappingURL=styles.css.map */
+/* Sidebar "Recent Comments" (Latest Comments block)
+   Each comment is wrapped in <article>, which the blog/archive/search post
+   rules above would otherwise space like a full post. Reset it and keep the
+   list compact. */
+body._ulmt__dos-theme aside.widget-area ol.wp-block-latest-comments {
+  padding-left: 0;
+  margin-left: 0;
+}
+body._ulmt__dos-theme aside.widget-area .wp-block-latest-comments article {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+body._ulmt__dos-theme aside.widget-area .wp-block-latest-comments__comment {
+  margin: 0;
+  padding: 6px 0;
+  line-height: 1.45;
+
+}
+

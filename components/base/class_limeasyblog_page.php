@@ -67,6 +67,21 @@ class LimeasyblogPage
 
         // add actions
         $this->addActions();
+
+        // body class when the page has no sidebar
+        add_filter( 'body_class', array( $this, 'bodyClasses' ) );
+    }
+
+    /**
+     * Add "no-sidebar" body class on pages without sidebars
+     */
+    public function bodyClasses( $classes )
+    {
+        if ( is_page() && (int) $this->getSidebarsNoLeft() === 0 && (int) $this->getSidebarsNoRight() === 0 ) {
+            $classes[] = 'no-sidebar';
+        }
+
+        return $classes;
     }
 
     /**
