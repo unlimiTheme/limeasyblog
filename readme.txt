@@ -99,3 +99,6 @@ Screenshot resources:
 
 = 1.1.2 - December 14 2026 =
 * Added jungle safari theme design
+
+= 1.1.3 - December 18 2026 =
+* Set default blog sidebar width to 30%"
