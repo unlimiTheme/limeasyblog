@@ -1,0 +1,1441 @@
+@charset "UTF-8";
+/*
+ * LimeasyBlog — "Jungle Safari Adventure" design
+ * Light, modern, sharp, borderless.
+ * Palette: #386641 (forest), #6a994e (fern), #a7c957 (lime), #f2e8cf (sand), #db504a (ember).
+ * Rules: every corner is square (radius 0); no borders — separation comes from color blocks,
+ * background strips and soft shadows. (The base theme's chevron icons are drawn with CSS borders;
+ * those icons are kept and recolored.)
+ * Text: #1f2a1c / #33402e / #5b6650 on light surfaces, #386641 for links; lime and ember are used
+ * as fills and accents, never as small text on light backgrounds (WCAG AA).
+ * Scoped to body._ulmt__jungle-safari so it never leaks into the other designs.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap");
+
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+body._ulmt__jungle-safari {
+  /* Palette */
+  --js-forest: #386641;
+  --js-fern: #6a994e;
+  --js-lime: #a7c957;
+  --js-sand: #f2e8cf;
+  --js-ember: #db504a;
+
+  /* Derived */
+  --js-bg: #fbf8ef;
+  --js-surface: #ffffff;
+  --js-field: #f6f0de;          /* filled form fields */
+  --js-sand-deep: #ebdfbf;      /* hover on sand */
+  --js-ink: #1f2a1c;            /* headings — 14:1 on bg */
+  --js-text: #33402e;           /* body — 10:1 on bg */
+  --js-muted: #5b6650;          /* meta — 5.7:1 on bg, 5:1 on sand */
+  --js-link: #386641;           /* links — 6.3:1 on bg */
+  --js-ember-text: #b33a35;     /* ember as text — 5.5:1 on bg */
+  --js-forest-deep: #2b5033;
+  --js-shadow: 0 1px 2px rgba(31, 42, 28, 0.05), 0 12px 28px -16px rgba(56, 102, 65, 0.35);
+  --js-shadow-hover: 0 2px 4px rgba(31, 42, 28, 0.06), 0 20px 40px -18px rgba(56, 102, 65, 0.5);
+  --js-ring: 0 0 0 3px var(--js-lime);
+  --js-stripe: linear-gradient(90deg,
+    var(--js-forest) 0 30%,
+    var(--js-fern) 30% 55%,
+    var(--js-lime) 55% 80%,
+    var(--js-ember) 80% 100%);
+
+  --js-font-display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --js-font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --js-measure: 68ch;
+}
+
+/* ==========================================================================
+   Sharp corners — everything square, including inherited base/Bootstrap/block styles
+   ========================================================================== */
+body._ulmt__jungle-safari *,
+body._ulmt__jungle-safari *::before,
+body._ulmt__jungle-safari *::after {
+  border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+body._ulmt__jungle-safari {
+  background: var(--js-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body._ulmt__jungle-safari,
+body._ulmt__jungle-safari button,
+body._ulmt__jungle-safari input,
+body._ulmt__jungle-safari select,
+body._ulmt__jungle-safari optgroup,
+body._ulmt__jungle-safari textarea {
+  font-family: var(--js-font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--js-text);
+}
+
+body._ulmt__jungle-safari h1,
+body._ulmt__jungle-safari h2,
+body._ulmt__jungle-safari h3,
+body._ulmt__jungle-safari h4,
+body._ulmt__jungle-safari h5,
+body._ulmt__jungle-safari h6 {
+  font-family: var(--js-font-display);
+  font-weight: 800;
+  color: var(--js-ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 1.6em 0 0.6em;
+}
+body._ulmt__jungle-safari h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.85rem); font-weight: 900; }
+body._ulmt__jungle-safari h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem); }
+body._ulmt__jungle-safari h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem); }
+body._ulmt__jungle-safari h4 { font-size: 1.15rem; }
+body._ulmt__jungle-safari h5 { font-size: 1rem; }
+body._ulmt__jungle-safari h6 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Links
+--------------------------------------------- */
+body._ulmt__jungle-safari a,
+body._ulmt__jungle-safari a:visited {
+  color: var(--js-link);
+  font-weight: 500;
+  text-decoration-color: var(--js-lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+body._ulmt__jungle-safari a:hover,
+body._ulmt__jungle-safari a:active {
+  color: var(--js-ink);
+  text-decoration-color: var(--js-ember);
+}
+body._ulmt__jungle-safari a:focus,
+body._ulmt__jungle-safari a:focus:hover {
+  outline: none;
+}
+/* Focus = square lime ring (box-shadow), not a border */
+body._ulmt__jungle-safari a:focus-visible,
+body._ulmt__jungle-safari button:focus-visible,
+body._ulmt__jungle-safari input:focus-visible,
+body._ulmt__jungle-safari select:focus-visible,
+body._ulmt__jungle-safari textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--js-bg), 0 0 0 6px var(--js-forest);
+}
+
+body._ulmt__jungle-safari ::selection {
+  background: var(--js-lime);
+  color: var(--js-ink);
+}
+
+/* Page
+--------------------------------------------- */
+body._ulmt__jungle-safari .site-main {
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+@media only screen and (min-width: 768px) {
+  body._ulmt__jungle-safari .site-main {
+    padding-top: 64px;
+    padding-bottom: 96px;
+  }
+}
+
+/* ==========================================================================
+   Borderless reset — removes borders the base theme, Bootstrap and
+   WordPress blocks would otherwise draw
+   ========================================================================== */
+body._ulmt__jungle-safari input,
+body._ulmt__jungle-safari textarea,
+body._ulmt__jungle-safari select,
+body._ulmt__jungle-safari button,
+body._ulmt__jungle-safari fieldset,
+body._ulmt__jungle-safari table,
+body._ulmt__jungle-safari th,
+body._ulmt__jungle-safari td,
+body._ulmt__jungle-safari pre,
+body._ulmt__jungle-safari hr,
+body._ulmt__jungle-safari img,
+body._ulmt__jungle-safari blockquote,
+body._ulmt__jungle-safari .wp-block-quote,
+body._ulmt__jungle-safari .wp-block-pullquote,
+body._ulmt__jungle-safari .wp-block-separator,
+body._ulmt__jungle-safari .wp-block-table table,
+body._ulmt__jungle-safari .wp-block-table th,
+body._ulmt__jungle-safari .wp-block-table td,
+body._ulmt__jungle-safari .wp-block-code,
+body._ulmt__jungle-safari .wp-block-search__input,
+body._ulmt__jungle-safari .wp-block-search__button,
+body._ulmt__jungle-safari .wp-block-search__inside-wrapper,
+body._ulmt__jungle-safari .widget,
+body._ulmt__jungle-safari .comment-body,
+body._ulmt__jungle-safari .post-navigation,
+body._ulmt__jungle-safari .posts-navigation,
+body._ulmt__jungle-safari .comment-navigation,
+body._ulmt__jungle-safari .page-header {
+  border: 0;
+}
+body._ulmt__jungle-safari abbr[title] {
+  border: 0;
+  text-decoration: underline dotted var(--js-ember);
+}
+
+/* Forms
+--------------------------------------------- */
+body._ulmt__jungle-safari button:not(.customize-partial-edit-shortcut-button):not([type='button']):not(.menu-toggle),
+body._ulmt__jungle-safari input[type="button"],
+body._ulmt__jungle-safari input[type="reset"],
+body._ulmt__jungle-safari input[type="submit"],
+body._ulmt__jungle-safari .wp-block-search__button {
+  background-color: var(--js-forest);
+  color: #ffffff;
+  font-family: var(--js-font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--js-lime);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+body._ulmt__jungle-safari button:not(.customize-partial-edit-shortcut-button):not([type='button']):not(.menu-toggle):hover,
+body._ulmt__jungle-safari input[type="button"]:hover,
+body._ulmt__jungle-safari input[type="reset"]:hover,
+body._ulmt__jungle-safari input[type="submit"]:hover,
+body._ulmt__jungle-safari .wp-block-search__button:hover {
+  background-color: var(--js-forest-deep);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--js-ember);
+}
+body._ulmt__jungle-safari button:not(.customize-partial-edit-shortcut-button):not([type='button']):not(.menu-toggle):active,
+body._ulmt__jungle-safari input[type="button"]:active,
+body._ulmt__jungle-safari input[type="reset"]:active,
+body._ulmt__jungle-safari input[type="submit"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--js-ember);
+}
+
+body._ulmt__jungle-safari input[type="text"],
+body._ulmt__jungle-safari input[type="email"],
+body._ulmt__jungle-safari input[type="url"],
+body._ulmt__jungle-safari input[type="password"],
+body._ulmt__jungle-safari input[type="search"],
+body._ulmt__jungle-safari input[type="number"],
+body._ulmt__jungle-safari input[type="tel"],
+body._ulmt__jungle-safari input[type="range"],
+body._ulmt__jungle-safari input[type="date"],
+body._ulmt__jungle-safari input[type="month"],
+body._ulmt__jungle-safari input[type="week"],
+body._ulmt__jungle-safari input[type="time"],
+body._ulmt__jungle-safari input[type="datetime"],
+body._ulmt__jungle-safari input[type="datetime-local"],
+body._ulmt__jungle-safari input[type="color"],
+body._ulmt__jungle-safari textarea,
+body._ulmt__jungle-safari select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--js-ink);
+  background-color: var(--js-field);
+  padding: 12px 14px;
+  box-shadow: inset 0 -3px 0 0 var(--js-sand-deep);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+body._ulmt__jungle-safari input::placeholder,
+body._ulmt__jungle-safari textarea::placeholder {
+  color: var(--js-muted);
+}
+body._ulmt__jungle-safari input:focus,
+body._ulmt__jungle-safari textarea:focus,
+body._ulmt__jungle-safari select:focus {
+  outline: none;
+  background-color: var(--js-surface);
+  box-shadow: inset 0 -3px 0 0 var(--js-forest);
+}
+
+/* Elements
+--------------------------------------------- */
+body._ulmt__jungle-safari ul,
+body._ulmt__jungle-safari ol {
+  margin: 0 0 1.5em 0;
+}
+body._ulmt__jungle-safari li > ul,
+body._ulmt__jungle-safari li > ol {
+  margin-bottom: 0;
+  margin-left: 0;
+}
+body._ulmt__jungle-safari hr,
+body._ulmt__jungle-safari .wp-block-separator {
+  height: 6px;
+  width: 96px;
+  margin: 3em 0;
+  background: var(--js-stripe);
+  opacity: 1;
+}
+body._ulmt__jungle-safari code,
+body._ulmt__jungle-safari kbd,
+body._ulmt__jungle-safari samp {
+  background: var(--js-sand);
+  color: var(--js-ink);
+  padding: 0.12em 0.4em;
+  font-size: 0.88em;
+}
+body._ulmt__jungle-safari pre,
+body._ulmt__jungle-safari .wp-block-code {
+  background: var(--js-ink);
+  color: var(--js-sand);
+  padding: 1.25em 1.5em;
+  overflow-x: auto;
+  box-shadow: inset 6px 0 0 0 var(--js-lime);
+}
+body._ulmt__jungle-safari pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+body._ulmt__jungle-safari img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+body._ulmt__jungle-safari header.site-header .header-wrapper {
+  position: relative;
+  background-color: var(--js-sand);
+  padding-top: 34px;
+}
+/* Four-tone expedition stripe along the bottom edge */
+body._ulmt__jungle-safari header.site-header .header-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--js-stripe);
+}
+
+body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding {
+  align-items: center;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-title {
+  font-family: var(--js-font-display);
+  font-weight: 900;
+  font-size: 1.7rem;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+@media only screen and (min-width: 600px) {
+  body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-title {
+    font-size: 2rem;
+    text-align: left;
+  }
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-title a {
+  color: var(--js-forest);
+  font-weight: 900;
+  text-decoration: none;
+}
+/* Leaf-and-sun mark: lime square with an ember corner */
+body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-title a::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
+  background: linear-gradient(135deg, var(--js-lime) 0 62%, var(--js-ember) 62% 100%);
+  vertical-align: 0.06em;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-description {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--js-muted);
+  margin: 6px 0 0;
+  text-align: center;
+}
+@media only screen and (min-width: 600px) {
+  body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-description {
+    text-align: left;
+  }
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding a.custom-logo-link {
+  width: 100%;
+  text-align: center;
+}
+@media only screen and (min-width: 600px) {
+  body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding a.custom-logo-link {
+    width: auto;
+    text-align: left;
+    margin-right: 16px;
+  }
+}
+
+/* Navigation */
+body._ulmt__jungle-safari header.site-header .header-wrapper .header-menu-wrap {
+  margin-top: 8px;
+  padding-bottom: 6px;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li a {
+  color: var(--js-ink);
+  font-family: var(--js-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 9px 2px;
+  position: relative;
+}
+@media only screen and (min-width: 600px) {
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li > div,
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li > a {
+    transition: background-color 0.15s ease;
+  }
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li > div > a,
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li > a {
+    padding: 9px 14px;
+  }
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li:hover > div,
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li:hover > a {
+    background: var(--js-sand-deep);
+  }
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li.current-menu-item > div,
+  body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li.current-menu-item > a {
+    background: var(--js-lime);
+  }
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul.menu > li > div > a {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul > li > div > a {
+  font-size: 0.85rem;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li:hover > div > a,
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li:hover > a {
+  color: var(--js-ink);
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li.focus > div,
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li.focus:hover > div {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--js-forest);
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li.focus > div > a,
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li.focus:hover > div > a {
+  outline: none;
+  color: var(--js-ink);
+}
+/* Dropdown chevron (drawn by the base theme with borders) — recolored */
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li.menu-item-has-children > a > span.dropdown-menu-icon:after,
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul li.page_item_has_children > a > span.dropdown-menu-icon:after {
+  border-color: var(--js-forest);
+}
+
+/* Dropdowns */
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul ul {
+  background-color: var(--js-surface);
+  border: 0;
+  box-shadow: var(--js-shadow-hover), inset 0 4px 0 0 var(--js-fern);
+  padding: 10px 0 6px;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul.sub-menu li > div,
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul.sub-menu li > a {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul.sub-menu li:hover > div,
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul.sub-menu li:hover > a {
+  background: var(--js-sand);
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul.sub-menu li a {
+  padding: 8px 0;
+  font-family: var(--js-font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Mobile toggle */
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation button.menu-toggle {
+  background: var(--js-forest);
+  border: 0;
+  padding: 10px;
+  margin: 0 auto 10px;
+  width: 60px;
+  box-shadow: 3px 3px 0 0 var(--js-lime);
+}
+/* center the 25x24 icon in a 60x60 button: (60 - 24) / 2 = 18px top/bottom,
+   auto left/right; block so no inline baseline gap is added */
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation button.menu-toggle {
+  box-sizing: border-box;
+  height: 60px;
+  padding: 18px 0;
+  line-height: 0;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation button.menu-toggle .menu-toggle-icon {
+  display: block;
+  margin: 0 auto;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation button.menu-toggle .menu-toggle-icon span {
+  background: #ffffff;
+}
+body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation button.menu-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--js-sand), 0 0 0 6px var(--js-forest);
+}
+
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+body._ulmt__jungle-safari aside.widget-area {
+  padding-top: 48px;
+}
+@media only screen and (min-width: 768px) {
+  body._ulmt__jungle-safari aside.widget-area {
+    padding-top: 0;
+    padding-left: 16px;
+  }
+}
+body._ulmt__jungle-safari aside.widget-area .widget {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: var(--js-surface);
+  box-shadow: var(--js-shadow);
+}
+body._ulmt__jungle-safari aside.widget-area p,
+body._ulmt__jungle-safari aside.widget-area ul,
+body._ulmt__jungle-safari aside.widget-area li,
+body._ulmt__jungle-safari aside.widget-area table {
+  font-size: 0.925rem;
+  color: var(--js-muted);
+}
+body._ulmt__jungle-safari aside.widget-area .widget-title,
+body._ulmt__jungle-safari aside.widget-area h2 {
+  display: inline-block;
+  font-family: var(--js-font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--js-ink);
+  background: var(--js-lime);
+  margin: 0 0 16px;
+  padding: 5px 10px;
+}
+body._ulmt__jungle-safari aside.widget-area ul {
+  padding-left: 0;
+  margin-left: 0;
+  margin-bottom: 0;
+}
+body._ulmt__jungle-safari aside.widget-area ul li {
+  list-style: none;
+  position: relative;
+  padding: 8px 10px 8px 22px;
+  margin: 0 -10px;
+  transition: background-color 0.15s ease;
+}
+body._ulmt__jungle-safari aside.widget-area ul li::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 1.1em;
+  width: 6px;
+  height: 6px;
+  background: var(--js-fern);
+}
+body._ulmt__jungle-safari aside.widget-area ul li:hover {
+  background: var(--js-sand);
+}
+body._ulmt__jungle-safari aside.widget-area ul li:hover::before {
+  background: var(--js-ember);
+}
+body._ulmt__jungle-safari aside.widget-area ul ul {
+  padding-left: 8px;
+  margin-top: 4px;
+}
+body._ulmt__jungle-safari aside.widget-area ol.wp-block-latest-comments {
+  padding-left: 0;
+}
+/* Each comment is wrapped in <article>: drop the blog post card
+   (box, shadow, spacing) and its hover lift and fern bar */
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments article,
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments article:hover {
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments article::before,
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments article::after {
+  content: none;
+}
+/* Same list effect as the other sidebar lists: square bullet, sand hover */
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments__comment {
+  list-style: none;
+  position: relative;
+  padding: 8px 10px 8px 22px;
+  margin: 0 -10px;
+  transition: background-color 0.15s ease;
+}
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments__comment::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 1.1em;
+  width: 6px;
+  height: 6px;
+  background: var(--js-fern);
+}
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments__comment:hover {
+  background: var(--js-sand);
+}
+body._ulmt__jungle-safari aside.widget-area .wp-block-latest-comments__comment:hover::before {
+  background: var(--js-ember);
+}body._ulmt__jungle-safari aside.widget-area a {
+  color: var(--js-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+body._ulmt__jungle-safari aside.widget-area a:hover {
+  color: var(--js-forest);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+body._ulmt__jungle-safari footer.site-footer {
+  position: relative;
+  background-color: var(--js-forest);
+  color: var(--js-sand);
+  font-size: 0.9rem;
+  padding: 64px 0 24px;
+}
+body._ulmt__jungle-safari footer.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--js-ember) 0 20%,
+    var(--js-lime) 20% 45%,
+    var(--js-fern) 45% 70%,
+    var(--js-forest-deep) 70% 100%);
+}
+body._ulmt__jungle-safari footer.site-footer p,
+body._ulmt__jungle-safari footer.site-footer li {
+  color: var(--js-sand);
+}
+body._ulmt__jungle-safari footer.site-footer a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+body._ulmt__jungle-safari footer.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--js-lime);
+}
+body._ulmt__jungle-safari footer.site-footer .widget-title,
+body._ulmt__jungle-safari footer.site-footer h2 {
+  position: relative;
+  font-family: var(--js-font-display);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  padding: 0 0 10px;
+}
+body._ulmt__jungle-safari footer.site-footer .widget-title::after,
+body._ulmt__jungle-safari footer.site-footer h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 4px;
+  background: var(--js-lime);
+}
+body._ulmt__jungle-safari footer.site-footer ul {
+  padding-left: 0;
+}
+body._ulmt__jungle-safari footer.site-footer ul li {
+  list-style: none;
+  padding: 4px 0;
+}
+body._ulmt__jungle-safari footer.site-footer .footer-site-info-wrap {
+  text-align: center;
+  font-size: 0.8rem;
+  margin-top: 40px;
+  padding-top: 20px;
+  background: linear-gradient(rgba(242, 232, 207, 0.2), rgba(242, 232, 207, 0.2)) center top / 100% 1px no-repeat;
+}
+body._ulmt__jungle-safari footer.site-footer input[type="text"],
+body._ulmt__jungle-safari footer.site-footer input[type="search"],
+body._ulmt__jungle-safari footer.site-footer input[type="email"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 0 var(--js-lime);
+}
+body._ulmt__jungle-safari footer.site-footer input::placeholder {
+  color: var(--js-sand);
+}
+
+/* ==========================================================================
+   Shared article pieces
+   ========================================================================== */
+body._ulmt__jungle-safari article .entry-meta,
+body._ulmt__jungle-safari article .posted-on,
+body._ulmt__jungle-safari article .entry-footer {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--js-muted);
+  line-height: 1.6;
+  padding-right: 10px;
+}
+body._ulmt__jungle-safari article .entry-meta a,
+body._ulmt__jungle-safari article .posted-on a,
+body._ulmt__jungle-safari article .entry-footer a {
+  color: var(--js-forest);
+  font-weight: 700;
+  text-decoration: none;
+}
+body._ulmt__jungle-safari article .entry-meta a:hover,
+body._ulmt__jungle-safari article .posted-on a:hover,
+body._ulmt__jungle-safari article .entry-footer a:hover {
+  color: var(--js-ember-text);
+}
+body._ulmt__jungle-safari article .entry-footer {
+  margin: 20px 0 0;
+}
+body._ulmt__jungle-safari article .entry-footer > span {
+  padding-right: 12px;
+}
+body._ulmt__jungle-safari article .entry-footer .cat-links a,
+body._ulmt__jungle-safari article .entry-footer .tags-links a {
+  display: inline-block;
+  margin: 2px 2px 2px 0;
+  padding: 3px 10px;
+  background: var(--js-sand);
+  color: var(--js-ink);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  transition: background-color 0.15s ease;
+}
+body._ulmt__jungle-safari article .entry-footer .cat-links a:hover,
+body._ulmt__jungle-safari article .entry-footer .tags-links a:hover {
+  background: var(--js-lime);
+  color: var(--js-ink);
+}
+body._ulmt__jungle-safari article .entry-footer > span.edit-link {
+  display: block;
+}
+body._ulmt__jungle-safari article .entry-footer > span.edit-link a {
+  text-decoration: underline;
+}
+body._ulmt__jungle-safari article .posted-on-wrap .row.inside > div:nth-child(2) {
+  padding: 0;
+}
+
+body._ulmt__jungle-safari article .post-thumbnail {
+  display: block;
+  margin: 20px 0 8px;
+  overflow: hidden;
+}
+body._ulmt__jungle-safari article .post-thumbnail img {
+  display: block;
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+body._ulmt__jungle-safari article a.post-thumbnail:hover img {
+  transform: scale(1.03);
+}
+
+body._ulmt__jungle-safari article .entry-content {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--js-text);
+}
+body._ulmt__jungle-safari article .entry-content > * {
+  max-width: var(--js-measure);
+}
+body._ulmt__jungle-safari article .entry-content > .alignwide,
+body._ulmt__jungle-safari article .entry-content > .alignfull,
+body._ulmt__jungle-safari article .entry-content > figure,
+body._ulmt__jungle-safari article .entry-content > .wp-block-image,
+body._ulmt__jungle-safari article .entry-content > .wp-block-gallery,
+body._ulmt__jungle-safari article .entry-content > .wp-block-cover,
+body._ulmt__jungle-safari article .entry-content > .wp-block-table {
+  max-width: none;
+}
+body._ulmt__jungle-safari article .entry-content ul > li::marker {
+  color: var(--js-ember);
+}
+body._ulmt__jungle-safari article .entry-content ol > li::marker {
+  color: var(--js-forest);
+  font-family: var(--js-font-display);
+  font-weight: 800;
+}
+
+/* Quotes — sand panel with an ember bar (a background, not a border) */
+body._ulmt__jungle-safari article .entry-content blockquote,
+body._ulmt__jungle-safari article .entry-content blockquote.wp-block-quote {
+  position: relative;
+  margin: 2em 0;
+  padding: 1.4em 1.6em 1.4em 2em;
+  background: var(--js-sand);
+  font-family: var(--js-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--js-ink);
+  box-shadow: inset 6px 0 0 0 var(--js-ember);
+}
+body._ulmt__jungle-safari article .entry-content blockquote::before,
+body._ulmt__jungle-safari article .entry-content blockquote.wp-block-quote::before {
+  content: none;
+}
+body._ulmt__jungle-safari article .entry-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+body._ulmt__jungle-safari article .entry-content blockquote cite,
+body._ulmt__jungle-safari article .entry-content blockquote footer {
+  display: block;
+  margin-top: 0.75em;
+  font-family: var(--js-font-body);
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--js-muted);
+}
+body._ulmt__jungle-safari article .wp-block-pullquote {
+  background: var(--js-forest);
+  color: #ffffff;
+  padding: 2.2em 1.6em;
+  box-shadow: 8px 8px 0 0 var(--js-lime);
+}
+body._ulmt__jungle-safari article .wp-block-pullquote::before {
+  content: none;
+}
+body._ulmt__jungle-safari article .entry-content .wp-block-pullquote blockquote {
+  background: none;
+  color: #ffffff;
+  padding: 0;
+  box-shadow: none;
+}
+body._ulmt__jungle-safari article .entry-content .wp-block-pullquote blockquote cite {
+  color: var(--js-sand);
+}
+
+body._ulmt__jungle-safari article .wp-block-button a.wp-block-button__link,
+body._ulmt__jungle-safari article a.wp-block-file__button {
+  border: 0;
+  background-color: var(--js-forest);
+  color: #ffffff;
+  font-family: var(--js-font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  padding: 12px 24px;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 0 var(--js-lime);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+body._ulmt__jungle-safari article .wp-block-button a.wp-block-button__link:hover,
+body._ulmt__jungle-safari article a.wp-block-file__button:hover {
+  background-color: var(--js-forest-deep);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0 0 var(--js-ember);
+}
+/* "Outline" block style rendered as a lime block button (no border) */
+body._ulmt__jungle-safari article .wp-block-button.is-style-outline a.wp-block-button__link {
+  border: 0;
+  background: var(--js-lime);
+  color: var(--js-ink);
+  box-shadow: 4px 4px 0 0 var(--js-forest);
+}
+body._ulmt__jungle-safari article .wp-block-button.is-style-outline a.wp-block-button__link:hover {
+  background: var(--js-lime);
+  box-shadow: 6px 6px 0 0 var(--js-ember);
+}
+body._ulmt__jungle-safari article p.wp-block-cover-text,
+body._ulmt__jungle-safari article p.wp-block-cover-text a {
+  color: #ffffff;
+}
+
+body._ulmt__jungle-safari article figcaption,
+body._ulmt__jungle-safari article .wp-caption-text {
+  font-size: 0.85rem;
+  color: var(--js-muted);
+  text-align: center;
+  margin-top: 8px;
+}
+body._ulmt__jungle-safari article .blocks-gallery-grid figcaption,
+body._ulmt__jungle-safari article .wp-block-gallery figcaption {
+  line-height: 1.5;
+}
+
+/* Tables — separated by row tints, no rules */
+body._ulmt__jungle-safari article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+body._ulmt__jungle-safari article th,
+body._ulmt__jungle-safari article td {
+  padding: 11px 14px;
+  text-align: left;
+}
+body._ulmt__jungle-safari article th {
+  background: var(--js-forest);
+  color: #ffffff;
+  font-family: var(--js-font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+body._ulmt__jungle-safari article tbody tr:nth-child(odd) td {
+  background: var(--js-surface);
+}
+body._ulmt__jungle-safari article tbody tr:nth-child(even) td {
+  background: var(--js-sand);
+}
+body._ulmt__jungle-safari article fieldset {
+  background: var(--js-sand);
+  padding: 1em 1.25em;
+}
+
+/* ==========================================================================
+   Blog / archive / search listing — posts as cards
+   ========================================================================== */
+body._ulmt__jungle-safari.blog .page-header,
+body._ulmt__jungle-safari.search .page-header,
+body._ulmt__jungle-safari.archive .page-header {
+  position: relative;
+  margin-bottom: 32px;
+  padding: 28px 30px 34px;
+  background: var(--js-forest);
+}
+body._ulmt__jungle-safari.blog .page-header::after,
+body._ulmt__jungle-safari.search .page-header::after,
+body._ulmt__jungle-safari.archive .page-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--js-stripe);
+}
+body._ulmt__jungle-safari.blog .page-header h1.page-title,
+body._ulmt__jungle-safari.search .page-header h1.page-title,
+body._ulmt__jungle-safari.archive .page-header h1.page-title {
+  margin: 0;
+  color: #ffffff;
+}
+body._ulmt__jungle-safari.search h1.page-title span {
+  background: var(--js-lime);
+  color: var(--js-ink);
+  padding: 0 0.3em;
+}
+body._ulmt__jungle-safari.blog .page-header .archive-description,
+body._ulmt__jungle-safari.search .page-header .archive-description,
+body._ulmt__jungle-safari.archive .page-header .archive-description {
+  margin-top: 8px;
+  font-size: 1rem;
+  color: var(--js-sand);
+}
+body._ulmt__jungle-safari.blog .page-header .archive-description p:last-child,
+body._ulmt__jungle-safari.archive .page-header .archive-description p:last-child {
+  margin-bottom: 0;
+}
+
+body._ulmt__jungle-safari.blog article,
+body._ulmt__jungle-safari.search article,
+body._ulmt__jungle-safari.archive article {
+  position: relative;
+  margin: 0 0 28px;
+  padding: 30px 24px;
+  background: var(--js-surface);
+  box-shadow: var(--js-shadow);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+@media only screen and (min-width: 768px) {
+  body._ulmt__jungle-safari.blog article,
+  body._ulmt__jungle-safari.search article,
+  body._ulmt__jungle-safari.archive article {
+    padding: 38px 42px;
+  }
+}
+/* Fern bar grows down the left edge on hover (background, not a border) */
+body._ulmt__jungle-safari.blog article::before,
+body._ulmt__jungle-safari.search article::before,
+body._ulmt__jungle-safari.archive article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 6px;
+  background: linear-gradient(var(--js-forest), var(--js-fern), var(--js-lime));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
+}
+body._ulmt__jungle-safari.blog article:hover,
+body._ulmt__jungle-safari.search article:hover,
+body._ulmt__jungle-safari.archive article:hover {
+  box-shadow: var(--js-shadow-hover);
+  transform: translateY(-2px);
+}
+body._ulmt__jungle-safari.blog article:hover::before,
+body._ulmt__jungle-safari.search article:hover::before,
+body._ulmt__jungle-safari.archive article:hover::before {
+  transform: scaleY(1);
+}
+body._ulmt__jungle-safari.blog article.sticky,
+body._ulmt__jungle-safari.archive article.sticky {
+  background: var(--js-sand);
+}
+body._ulmt__jungle-safari.blog article.sticky::before,
+body._ulmt__jungle-safari.archive article.sticky::before {
+  transform: scaleY(1);
+}
+body._ulmt__jungle-safari.blog article.sticky::after,
+body._ulmt__jungle-safari.archive article.sticky::after {
+  content: "Featured";
+  position: absolute;
+  top: 0;
+  right: 24px;
+  padding: 4px 12px;
+  background: var(--js-lime);
+  color: var(--js-ink);
+  font-family: var(--js-font-display);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+body._ulmt__jungle-safari.blog article header.entry-header h2.entry-title,
+body._ulmt__jungle-safari.search article header.entry-header h2.entry-title,
+body._ulmt__jungle-safari.archive article header.entry-header h2.entry-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 1.15rem + 1vw, 1.95rem);
+  line-height: 1.2;
+}
+body._ulmt__jungle-safari.blog article header.entry-header h2.entry-title a,
+body._ulmt__jungle-safari.search article header.entry-header h2.entry-title a,
+body._ulmt__jungle-safari.archive article header.entry-header h2.entry-title a {
+  color: var(--js-ink);
+  font-weight: 800;
+  text-decoration: none;
+  background-image: linear-gradient(var(--js-lime), var(--js-lime));
+  background-repeat: no-repeat;
+  background-size: 0% 35%;
+  background-position: 0 92%;
+  transition: background-size 0.3s ease;
+}
+body._ulmt__jungle-safari.blog article header.entry-header h2.entry-title a:hover,
+body._ulmt__jungle-safari.search article header.entry-header h2.entry-title a:hover,
+body._ulmt__jungle-safari.archive article header.entry-header h2.entry-title a:hover {
+  background-size: 100% 35%;
+}
+body._ulmt__jungle-safari.blog article .entry-content,
+body._ulmt__jungle-safari.search article .entry-content,
+body._ulmt__jungle-safari.archive article .entry-content {
+  margin-top: 12px;
+}
+body._ulmt__jungle-safari article .more-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 9px 18px;
+  background: var(--js-forest);
+  color: #ffffff;
+  font-family: var(--js-font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 0 var(--js-lime);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+body._ulmt__jungle-safari article .more-link:hover {
+  background: var(--js-forest-deep);
+  color: #ffffff;
+  box-shadow: 5px 5px 0 0 var(--js-ember);
+}
+body._ulmt__jungle-safari article .more-link::after {
+  content: " \2192";
+}
+
+/* Pagination */
+body._ulmt__jungle-safari .navigation.pagination .nav-links,
+body._ulmt__jungle-safari .navigation.posts-navigation .nav-links,
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+body._ulmt__jungle-safari .navigation .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--js-sand);
+  color: var(--js-ink);
+  font-family: var(--js-font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+body._ulmt__jungle-safari .navigation .page-numbers:hover {
+  background: var(--js-lime);
+}
+body._ulmt__jungle-safari .navigation .page-numbers.current {
+  background: var(--js-forest);
+  color: #ffffff;
+}
+/* Numbered pagination (limeasyblog_paging_nav): beat the structure.css
+   ".navigation.paging-navigation .pagination.loop-pagination a.page-numbers"
+   rule (display: block, own padding, 50% opacity on spans) */
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: static;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  line-height: 1;
+  text-align: center;
+  opacity: 1;
+}
+/* numbers: equal squares, text in the middle */
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers:not(.prev):not(.next):not(.dots) {
+  width: 42px;
+  padding: 0;
+}
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.dots {
+  min-width: 0;
+  padding: 0 4px;
+  background: none;
+}
+/* previous / next: arrow in the text flow, same padding on both sides */
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev,
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.next {
+  padding: 0 16px;
+}
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev::after,
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.next::after {
+  position: static;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: solid var(--js-forest);
+  border-width: 0 2px 2px 0;
+  transition: none;
+  transform: rotate(135deg);
+}
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev::after {
+  order: -1;
+}
+body._ulmt__jungle-safari .navigation.paging-navigation .pagination.loop-pagination .page-numbers.next::after {
+  transform: rotate(315deg);
+}
+
+/* ==========================================================================
+   Single post
+   ========================================================================== */
+body._ulmt__jungle-safari.single article header.entry-header h1.entry-title {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+body._ulmt__jungle-safari.single article header.entry-header h1.entry-title::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 6px;
+  margin-top: 18px;
+  background: var(--js-stripe);
+}
+body._ulmt__jungle-safari.single article .post-thumbnail {
+  box-shadow: 10px 10px 0 0 var(--js-sand);
+}
+body._ulmt__jungle-safari.single article .entry-content {
+  margin-top: 28px;
+  font-size: 1.125rem;
+}
+/* Big ember initial — large text, so 3:1 contrast suffices */
+body._ulmt__jungle-safari.single article .entry-content > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--js-font-display);
+  font-weight: 900;
+  font-size: 3.6em;
+  line-height: 0.85;
+  margin: 0.05em 0.1em 0 0;
+  color: var(--js-ember-text);
+}
+
+/* Post navigation */
+body._ulmt__jungle-safari.single .post-navigation,
+body._ulmt__jungle-safari.single .comment-navigation {
+  margin: 48px 0 0;
+  padding: 0;
+}
+body._ulmt__jungle-safari.single .post-navigation .nav-previous,
+body._ulmt__jungle-safari.single .post-navigation .nav-next {
+  padding: 18px 22px;
+  background: var(--js-sand);
+  transition: background-color 0.15s ease;
+}
+body._ulmt__jungle-safari.single .post-navigation .nav-previous:hover,
+body._ulmt__jungle-safari.single .post-navigation .nav-next:hover {
+  background: var(--js-lime);
+}
+body._ulmt__jungle-safari.single .post-navigation .nav-subtitle {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--js-muted);
+  margin-bottom: 4px;
+}
+body._ulmt__jungle-safari.single .post-navigation .nav-previous:hover .nav-subtitle,
+body._ulmt__jungle-safari.single .post-navigation .nav-next:hover .nav-subtitle {
+  color: var(--js-ink);
+}
+body._ulmt__jungle-safari.single .post-navigation .nav-previous a,
+body._ulmt__jungle-safari.single .post-navigation .nav-next a,
+body._ulmt__jungle-safari.single .comment-navigation .nav-previous a,
+body._ulmt__jungle-safari.single .comment-navigation .nav-next a {
+  font-family: var(--js-font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--js-ink);
+  text-decoration: none;
+}
+body._ulmt__jungle-safari .navigation.post-navigation .nav-previous a:after,
+body._ulmt__jungle-safari .navigation.post-navigation .nav-next a:after,
+body._ulmt__jungle-safari.single .comment-navigation .nav-previous a::after,
+body._ulmt__jungle-safari.single .comment-navigation .nav-next a::after {
+  border-color: var(--js-forest);
+}
+/* no arrow on the "previous" / "next" links */
+body._ulmt__jungle-safari .navigation .nav-previous > a::after,
+body._ulmt__jungle-safari .comment-navigation .nav-previous > a::after,
+body._ulmt__jungle-safari .navigation .nav-next > a::after,
+body._ulmt__jungle-safari .comment-navigation .nav-next > a::after {
+  content: none;
+}
+
+/* Author box */
+body._ulmt__jungle-safari.single article .the-author-info-box {
+  margin-top: 40px;
+  padding: 28px;
+  background: var(--js-sand);
+  box-shadow: inset 6px 0 0 0 var(--js-fern);
+}
+body._ulmt__jungle-safari.single article .the-author-info-box img {
+  box-shadow: 4px 4px 0 0 var(--js-lime);
+}
+body._ulmt__jungle-safari.single article .the-author-info-box .author-nickname {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--js-muted);
+  padding-bottom: 8px;
+}
+body._ulmt__jungle-safari.single article .the-author-info-box .author-nickname a {
+  color: var(--js-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+body._ulmt__jungle-safari.single article .the-author-info-box .author-description {
+  font-size: 0.95rem;
+  color: var(--js-text);
+}
+
+/* ==========================================================================
+   Pages
+   ========================================================================== */
+body._ulmt__jungle-safari.page h1.entry-title {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* ==========================================================================
+   Comments
+   ========================================================================== */
+body._ulmt__jungle-safari .comments-area {
+  margin-top: 56px;
+}
+body._ulmt__jungle-safari .comments-area .comments-title,
+body._ulmt__jungle-safari .comments-area .comment-respond .comment-reply-title {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--js-ink);
+  margin: 0 0 24px;
+}
+body._ulmt__jungle-safari .comments-area .comments-title span {
+  background: var(--js-lime);
+  padding: 0 0.25em;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list {
+  padding-left: 0;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment {
+  list-style: none;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body {
+  margin-bottom: 14px;
+  padding: 20px 22px;
+  background: var(--js-surface);
+  box-shadow: var(--js-shadow);
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment.bypostauthor > .comment-body {
+  background: var(--js-sand);
+  box-shadow: inset 6px 0 0 0 var(--js-ember);
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .comment-meta .comment-author {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--js-ink);
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .comment-meta .comment-author a {
+  color: var(--js-ink);
+  text-decoration: none;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .comment-meta .comment-author img {
+  margin-right: 10px;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .comment-meta .comment-metadata {
+  top: -3px;
+  left: 45px;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .comment-meta .comment-metadata a {
+  font-size: 0.8rem;
+  color: var(--js-muted);
+  text-decoration: none;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .comment-content {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--js-text);
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .reply a {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--js-sand);
+  color: var(--js-ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+body._ulmt__jungle-safari .comments-area ol.comment-list li.comment .comment-body .reply a:hover {
+  background: var(--js-lime);
+}
+body._ulmt__jungle-safari .comments-area .comment-respond .comment-notes,
+body._ulmt__jungle-safari .comments-area .comment-respond label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--js-muted);
+}
+/* Quotes outside post content (e.g. in comments) — no decorative circle, no border */
+body._ulmt__jungle-safari .comments-area blockquote {
+  background: var(--js-sand);
+  padding: 0.8em 1.1em;
+  box-shadow: inset 4px 0 0 0 var(--js-fern);
+}
+body._ulmt__jungle-safari .comments-area blockquote::before {
+  content: none;
+}
+
+/* ==========================================================================
+   404
+   ========================================================================== */
+body._ulmt__jungle-safari.error404 .site-main {
+  text-align: center;
+}
+body._ulmt__jungle-safari.error404 h1.page-title {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  font-weight: 900;
+}
+body._ulmt__jungle-safari.error404 .page-content {
+  color: var(--js-muted);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Motion preferences
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  body._ulmt__jungle-safari *,
+  body._ulmt__jungle-safari *::before,
+  body._ulmt__jungle-safari *::after {
+    transition: none !important;
+  }
+  body._ulmt__jungle-safari.blog article:hover,
+  body._ulmt__jungle-safari.search article:hover,
+  body._ulmt__jungle-safari.archive article:hover {
+    transform: none;
+  }
+}
