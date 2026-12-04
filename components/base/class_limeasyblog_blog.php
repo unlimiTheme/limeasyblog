@@ -399,7 +399,7 @@ class LimeasyblogBlog
      */
     public function getSidebarWidth()
     {
-        $width = (string) get_theme_mod( 'limeasyblog_blog_sidebar_width', '20' );
+        $width = (string) get_theme_mod( 'limeasyblog_blog_sidebar_width', '30' );
 
         switch ( $width ) {
             case '40':
@@ -492,7 +492,7 @@ class LimeasyblogBlog
             array(
                 'capability' => 'edit_theme_options',
                 'sanitize_callback' => 'limeasyblog_sanitize_select',
-                'default' => '20',
+                'default' => '30',
             )
         );
 
