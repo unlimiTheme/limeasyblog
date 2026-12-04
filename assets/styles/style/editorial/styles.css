@@ -859,39 +859,95 @@ body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination 
   align-items: center;
   gap: 8px;
 }
+/* every item: same height, content centered on both axes */
 body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers {
+  box-sizing: border-box;
   display: inline-flex;
-  position: relative;
-  padding: 0 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: static;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 8px;
+  line-height: 1;
   opacity: 1;
 }
+/* numbers: equal circles */
+body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers:not(.prev):not(.next):not(.dots) {
+  width: 40px;
+  padding: 0;
+}
 body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.dots {
-  min-width: auto;
-  padding: 0 4px;
+  min-width: 0;
+  padding: 0 2px;
   border-color: transparent;
   color: var(--ed-muted);
 }
-body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev {
-  padding-left: 28px;
-}
+/* previous / next: pills with the arrow in the text flow */
+body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev,
 body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.next {
-  padding-right: 28px;
+  padding: 0 16px;
 }
 body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev::after,
 body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.next::after {
-  top: 50%;
-  left: 14px;
-  right: auto;
-  padding: 3px;
-  border-color: currentColor;
+  position: static;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: solid currentColor;
   border-width: 0 1.5px 1.5px 0;
   transition: none;
-  transform: translateY(-50%) rotate(135deg);
+  transform: rotate(135deg);
+}
+body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.prev::after {
+  order: -1;
 }
 body._ulmt__editorial .navigation.paging-navigation .pagination.loop-pagination .page-numbers.next::after {
-  left: auto;
-  right: 14px;
-  transform: translateY(-50%) rotate(315deg);
+  transform: rotate(315deg);
+}
+
+/* Post pages (wp_link_pages) */
+body._ulmt__editorial .page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: none;
+  margin: 32px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--ed-rule);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+}
+body._ulmt__editorial .page-links .post-page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--ed-rule);
+  border-radius: 999px;
+  color: var(--ed-ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+body._ulmt__editorial .page-links a.post-page-numbers:hover {
+  border-color: var(--ed-accent);
+  color: var(--ed-accent);
+}
+body._ulmt__editorial .page-links .post-page-numbers.current {
+  background: var(--ed-ink);
+  border-color: var(--ed-ink);
+  color: var(--ed-bg);
 }
 
 .comment-navigation.posts-navigation .nav-previous a:after,

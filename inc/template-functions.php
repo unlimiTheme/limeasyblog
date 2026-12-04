@@ -59,6 +59,9 @@ if ( ! function_exists( 'limeasyblog_get_body_style_class' ) ) :
 			case 'editorial':
 				$class = '_ulmt__editorial';
 			break;
+			case 'jungle-safari':
+				$class = '_ulmt__jungle-safari';
+			break;
 			default:
 				$class = $design;
 		}
