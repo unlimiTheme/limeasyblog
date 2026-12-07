@@ -35,7 +35,7 @@
                         <div class="col-sm-12 section-element-inside">
                             <div class="row inside">
                                 <div id="header-lbf3wl3y1dn"
-                                    class="header-section col-sm-12 col-md-12 header-wrap">
+                                    class="header-section col-sm-12 col-md-12 col-lg-12 header-wrap">
                                     <div class="row">
                                         <div class="col-sm-12 section-element-inside">
                                             <div class="row inside">
@@ -91,7 +91,7 @@
                                     </div>
                                 </div>
                                 <div id="header-v7kuk0msspr"
-                                    class="header-section col-sm-12 col-md-12 header-menu-wrap">
+                                    class="header-section col-sm-12 col-lg-12 header-menu-wrap">
                                     <div class="col-sm-12 section-element-inside">
                                         <nav id="site-navigation" class="main-navigation">
                                             <button class="menu-toggle menu-toggle-animation classic-animation" aria-controls="primary-menu" aria-expanded="false">

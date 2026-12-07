@@ -343,7 +343,7 @@ body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .sit
   margin: 0;
   text-align: center;
 }
-@media only screen and (min-width: 600px) {
+@media only screen and (min-width: 768px) {
   body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-title {
     font-size: 2rem;
     text-align: left;
@@ -371,7 +371,7 @@ body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .sit
   margin: 6px 0 0;
   text-align: center;
 }
-@media only screen and (min-width: 600px) {
+@media only screen and (min-width: 768px) {
   body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding .site-description {
     text-align: left;
   }
@@ -380,7 +380,7 @@ body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding a.cu
   width: 100%;
   text-align: center;
 }
-@media only screen and (min-width: 600px) {
+@media only screen and (min-width: 768px) {
   body._ulmt__jungle-safari header.site-header .header-wrapper .site-branding a.custom-logo-link {
     width: auto;
     text-align: left;
@@ -404,7 +404,7 @@ body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation ul
   padding: 9px 2px;
   position: relative;
 }
-@media only screen and (min-width: 600px) {
+@media only screen and (min-width: 992px) {
   body._ulmt__jungle-safari header.site-header .header-wrapper .main-navigation > div > ul {
     display: inline-flex;
     flex-wrap: wrap;
