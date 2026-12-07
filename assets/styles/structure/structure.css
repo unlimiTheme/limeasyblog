@@ -674,7 +674,18 @@ button.menu-toggle,
   border: none;
 }
 
-@media screen and (min-width: 37.5em) {
+/* mobile menu: full width (desktop menu starts at 992px) */
+@media screen and (max-width: 991px) {
+  .main-navigation > div,
+  .main-navigation #primary-menu {
+    width: 100%;
+  }
+  .header-wrapper .main-navigation #primary-menu li {
+    margin-right: 0;
+  }
+}
+
+@media screen and (min-width: 992px) {
   button.menu-toggle {
     display: none;
   }
@@ -1026,6 +1037,28 @@ button.menu-toggle,
   padding-top: 20px;
 }
 
+/* header branding and widgets: centered on small screens */
+@media screen and (max-width: 767px) {
+  .header-wrapper .header-sidebar,
+  .header-wrapper .site-branding .site-title,
+  .header-wrapper .site-branding .site-description,
+  .header-wrapper .site-branding .site-branding-logo {
+    text-align: center;
+  }
+  .header-wrapper .site-branding .site-branding-logo {
+    width: 100%;
+  }
+  .header-wrapper .header-sidebar img {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .header-wrapper .header-sidebar .is-layout-flex,
+  .header-wrapper .header-sidebar .wp-block-social-links,
+  .header-wrapper .header-sidebar .wp-block-buttons {
+    justify-content: center;
+  }
+}
+
 .header-wrapper .site-branding {
   padding-top: 0;
   padding-bottom: 20px;
@@ -1041,6 +1074,33 @@ button.menu-toggle,
 
 .header-wrapper .site-branding img {
   margin-bottom: 20px;
+}
+
+/* 768px and up: logo on the left, title + description next to it,
+   both vertically centered */
+@media screen and (min-width: 768px) {
+  .header-wrapper .site-branding {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .header-wrapper .site-branding .site-branding-logo {
+    flex: 0 0 auto;
+    text-align: left;
+    line-height: 0;
+  }
+  .header-wrapper .site-branding .site-branding-logo .custom-logo-link {
+    margin-right: 16px;
+  }
+  .header-wrapper .site-branding .site-branding-logo img {
+    display: block;
+    margin-bottom: 0;
+  }
+  .header-wrapper .site-branding .site-branding-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
 }
 
 .header-wrapper .main-navigation {
@@ -1147,7 +1207,7 @@ button.menu-toggle,
   line-height: 30px;
 }
 
-@media screen and (min-width: 37.5em) {
+@media screen and (min-width: 992px) {
   .header-wrapper .main-navigation > div > ul > li:hover > ul, .header-wrapper .main-navigation > div > ul > li.focus > ul, .header-wrapper .main-navigation > div > ul > li.focus:hover > ul {
     left: 0;
   }

@@ -286,7 +286,7 @@ body._ulmt__dos-theme header.site-header .header-wrapper .site-branding .site-ti
   text-align: center;
 }
 
-@media only screen and (min-width: 600px) {
+@media only screen and (min-width: 768px) {
   body._ulmt__dos-theme header.site-header .header-wrapper .site-branding .site-title {
     text-align: left;
   }
@@ -302,7 +302,7 @@ body._ulmt__dos-theme header.site-header .header-wrapper .site-branding .site-de
   text-align: center;
 }
 
-@media only screen and (min-width: 600px) {
+@media only screen and (min-width: 768px) {
   body._ulmt__dos-theme header.site-header .header-wrapper .site-branding .site-description {
     text-align: left;
   }
