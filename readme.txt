@@ -7,11 +7,39 @@ Requires PHP: 5.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-LimeasyBlog is a super fast theme. Perfect for blogs.
+A fast, lightweight blog theme with four complete designs in one. Switch the whole look of your site with a single click.
 
 == Description ==
 
-LimeasyBlog is a super fast theme perfect for blogs. LimeasyBlog is created with a minimalist design. Easily use with all the page builders you like. 
+LimeasyBlog is a fast, lightweight blog theme that comes with four complete designs in one package. Pick the look that fits your blog, and change it at any time with a single click. Your posts, pages, menus and widgets stay exactly where they are.
+
+= Four designs, one theme =
+
+Go to Appearance > Customize > Theme settings > Design and choose:
+
+* **Grand Retro**: the default design, a warm retro look for personal blogs.
+* **BluRetro**: a blue, old-school computer style.
+* **Editorial**: a clean, magazine-style layout with comfortable typography for long reads.
+* **Jungle Safari Adventure**: bold, earthy colors for travel and adventure blogs.
+
+Each design restyles the entire site: header, menus, posts, sidebars, widgets, pagination, comments and footer. No extra plugin is needed.
+
+= Flexible layout =
+
+* Up to two left and two right sidebars, set separately for the blog, pages, single posts, archives and search results. Single posts, archives and search can also inherit the blog sidebars.
+* Sidebar width of 20%, 30% or 40% (Blog settings).
+* Choose the number of footer widget columns.
+* Responsive header and mobile menu with dropdown support.
+
+= Posts =
+
+* Optional author box on single posts.
+* Custom previous/next posts navigation.
+* Numbered pagination, sticky posts and featured images.
+
+= Works with your tools =
+
+LimeasyBlog supports custom logos, custom menus, the block editor and the page builders you already use. It is translation-ready.
 
 == Installation ==
 
@@ -102,3 +130,6 @@ Screenshot resources:
 
 = 1.1.3 - December 18 2026 =
 * Set default blog sidebar width to 30%"
+
+= 1.1.4 - December 28 2026 =
+* Improved responsive header and mobile menu
