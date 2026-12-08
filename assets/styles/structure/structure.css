@@ -683,6 +683,51 @@ button.menu-toggle,
   .header-wrapper .main-navigation #primary-menu li {
     margin-right: 0;
   }
+  /* menu links fill the whole row */
+  .header-wrapper .main-navigation ul.nav-menu li.page_item > a,
+  .header-wrapper .main-navigation ul.nav-menu li.menu-item > a {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  /* dropdown arrow on the right edge of the row */
+  .header-wrapper .main-navigation ul.nav-menu li.page_item_has_children > a,
+  .header-wrapper .main-navigation ul.nav-menu li.menu-item-has-children > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-wrapper .main-navigation ul.nav-menu li.page_item_has_children > a > span.dropdown-menu-icon,
+  .header-wrapper .main-navigation ul.nav-menu li.menu-item-has-children > a > span.dropdown-menu-icon {
+    flex: 0 0 auto;
+    margin-bottom: 0;
+  }
+  /* submenu opened with the dropdown arrow (navigation.js) */
+  .header-wrapper .main-navigation ul.nav-menu li.submenu-open > ul {
+    display: block;
+    position: relative;
+    left: auto;
+    top: auto;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+  }
+  /* indent the opened submenu under its parent item */
+  .header-wrapper .main-navigation ul.nav-menu li.submenu-open > ul.children,
+  .header-wrapper .main-navigation ul.nav-menu li.submenu-open > ul.sub-menu {
+    padding-left: 20px;
+  }
+  /* arrow points down while the submenu is closed, even if the item is
+     still :hover / .focus after a tap */
+  .header-wrapper .main-navigation ul.nav-menu li.page_item_has_children:not(.submenu-open) > a > span.dropdown-menu-icon:after,
+  .header-wrapper .main-navigation ul.nav-menu li.menu-item-has-children:not(.submenu-open) > a > span.dropdown-menu-icon:after {
+    -webkit-transform: rotate(45deg);
+            transform: rotate(45deg);
+    margin-top: 0;
+  }
+  .header-wrapper .main-navigation ul.nav-menu li.submenu-open > a > span.dropdown-menu-icon:after {
+    -webkit-transform: rotate(225deg);
+            transform: rotate(225deg);
+    margin-top: 2px;
+  }
 }
 
 @media screen and (min-width: 992px) {

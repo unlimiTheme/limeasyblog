@@ -70,6 +70,46 @@
         link.addEventListener('touchstart', toggleFocus, false);
     }
 
+    // Mobile menu: a click on the dropdown arrow opens/closes the item's
+    // submenu (.sub-menu or .children) instead of following the link.
+    const mobileMenu = window.matchMedia('(max-width: 991px)');
+
+    // Don't focus the link when pressing its arrow: the focus handler below
+    // would add .focus and keep the submenu open on the second tap.
+    menu.addEventListener('mousedown', function(event) {
+        if (mobileMenu.matches && event.target.closest('.dropdown-menu-icon')) {
+            event.preventDefault();
+        }
+    });
+
+    menu.addEventListener('click', function(event) {
+        const icon = event.target.closest('.dropdown-menu-icon');
+
+        if (!icon || !mobileMenu.matches) {
+            return;
+        }
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const menuItem = icon.closest('li');
+        const isOpen = menuItem.classList.toggle('submenu-open');
+        const itemLink = icon.closest('a');
+
+        if (itemLink) {
+            itemLink.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+    });
+
+    // Close all opened submenus when switching to the desktop menu.
+    mobileMenu.addEventListener('change', function(event) {
+        if (!event.matches) {
+            for (const item of menu.querySelectorAll('.submenu-open')) {
+                item.classList.remove('submenu-open');
+            }
+        }
+    });
+
     /**
      * Sets or removes .focus class on an element.
      */
