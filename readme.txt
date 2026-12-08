@@ -133,3 +133,6 @@ Screenshot resources:
 
 = 1.1.4 - December 28 2026 =
 * Improved responsive header and mobile menu
+
+= 1.1.5 - December 30 2026 =
+* Open mobile submenus with the dropdown arrow
