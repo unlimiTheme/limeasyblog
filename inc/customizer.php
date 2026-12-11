@@ -62,6 +62,7 @@ function limeasyblog_customize_register( $wp_customize ) {
 				'blu-retro' => 'BluRetro',
 				'editorial' => 'Editorial',
 				'jungle-safari' => 'Jungle Safari Adventure',
+				'warm-autumn-glow' => 'Warm Autumn Glow',
 			),
 		)
 	);
