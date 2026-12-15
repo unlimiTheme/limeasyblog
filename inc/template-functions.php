@@ -53,6 +53,9 @@ if ( ! function_exists( 'limeasyblog_get_body_style_class' ) ) :
 			case 'grand-retro':
 				$class = '_ulmt__grand-retro';
 			break;
+			case 'grand-retro-v2':
+				$class = '_ulmt__grand-retro-v2';
+			break;
 			case 'blu-retro':
 				$class = '_ulmt__dos-theme';
 			break;

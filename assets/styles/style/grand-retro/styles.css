@@ -1113,3 +1113,26 @@ body._ulmt__grand-retro aside.widget-area .wp-block-latest-comments__comment {
 
 }
 
+
+/* Desktop menu: items with children had ~42px empty on the right
+   (30px li padding + 12px after the arrow). Use the same 15px gap as
+   other items and a tighter arrow box. */
+@media only screen and (min-width: 992px) {
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation ul li.menu-item-has-children,
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation ul li.page_item_has_children {
+    padding-right: 0;
+  }
+  /* top level only: dropdown items are full width */
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation > div > ul > li.menu-item-has-children,
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation > div > ul > li.page_item_has_children {
+    margin-right: 15px;
+  }
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation ul li.menu-item-has-children > a > span.dropdown-menu-icon,
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation ul li.page_item_has_children > a > span.dropdown-menu-icon {
+    width: 18px;
+  }
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation ul li.menu-item-has-children > a > span.dropdown-menu-icon:after,
+  body._ulmt__grand-retro header.site-header .header-wrapper .main-navigation ul li.page_item_has_children > a > span.dropdown-menu-icon:after {
+    right: 4px;
+  }
+}

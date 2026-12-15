@@ -46,7 +46,7 @@ function limeasyblog_customize_register( $wp_customize ) {
 		array(
 			'capability' => 'edit_theme_options',
 			'sanitize_callback' => 'limeasyblog_sanitize_select',
-			'default' => 'grand-retro',
+			'default' => 'grand-retro-v2',
 		)
 	);
 
@@ -59,6 +59,7 @@ function limeasyblog_customize_register( $wp_customize ) {
 			'description' => __( 'Select theme design', 'limeasyblog' ),
 			'choices' => array(
 				'grand-retro' => 'Grand Retro',
+				'grand-retro-v2' => 'Grand Retro V2',
 				'blu-retro' => 'BluRetro',
 				'editorial' => 'Editorial',
 				'jungle-safari' => 'Jungle Safari Adventure',
